@@ -1,0 +1,21 @@
+from django import forms
+
+from .models import Event
+
+
+class EventModelForm(forms.ModelForm):
+    class Meta:
+        model = Event
+        fields = ["title", "date", "capacity", "is_online", "link"]
+        widgets = {
+            "date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+        }
+
+    def clean_title(self):
+        return self.cleaned_data["title"].strip()
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if cleaned_data.get("is_online") and not cleaned_data.get("link"):
+            self.add_error("link", "Informe o link do evento online.")
+        return cleaned_data

@@ -12,7 +12,7 @@
 
 2.1 Estáticos são os arquivos do próprio sistema (CSS, JS, imagens do layout), vão no git. Mídia é o que o usuário envia com o sistema rodando e fica em media/. No banco vai só o caminho, tipo banners/banner.png, o arquivo fica na pasta.
 
-2.2 Testei e o evento foi salvo normalmente, só que sem banner. Sem o enctype o navegador manda como application/x-www-form-urlencoded, vai só o nome do arquivo (banner=banner.png) e o request.FILES chega vazio. Não aparece erro porque o banner é opcional, pro form é como se nada tivesse sido escolhido.
+2.2 O evento salva sem o banner, porque sem o enctype vai só o nome do arquivo e o request.FILES chega vazio. Não dá erro porque o banner é opcional.
 
 2.3 Passa sozinha, o get_form_kwargs() coloca request.POST e request.FILES no form quando é POST. Numa view em função eu teria que escrever EventModelForm(request.POST, request.FILES).
 
@@ -20,7 +20,7 @@
 
 2.5 GET é só pra consultar. Se excluísse no GET, um link clicado sem querer, um robô ou uma imagem em outro site apontando pra URL apagaria o evento. O POST passa pelo token CSRF.
 
-3.1 São os campos ocultos (TOTAL_FORMS, INITIAL_FORMS, MIN_NUM_FORMS, MAX_NUM_FORMS) que dizem ao Django quantos formulários vieram. Tirei do template e salvei com um ingresso preenchido: nada é gravado, os campos de ingresso somem da tela e só aparece "Por favor, envie ao menos 1 formulário.". Sem o TOTAL_FORMS o Django conta zero formulários, e o erro do validate_min fica no lugar do aviso de ManagementForm.
+3.1 Ele manda em campos ocultos quantos formulários o formset tem. Sem ele nada é salvo, os ingressos somem da tela e aparece "Por favor, envie ao menos 1 formulário.".
 
 3.2 Na criação o formset nasce sem evento (self.object é None), então ele usa um Event vazio, sem id. Apontando pro evento que acabou de ser salvo, os ingressos recebem o event_id certo.
 
@@ -28,9 +28,9 @@
 
 3.4 Porque o form_valid() do CreateView/UpdateView salvaria o form de novo. Como já salvei dentro da transação, só falta redirecionar.
 
-3.5 Porque o Python procura os métodos da esquerda pra direita, então o form_valid() e o get_context_data() do mixin passam na frente. Se o CreateView viesse primeiro, o evento seria salvo sem olhar o formset. Na criação self.object é None.
+3.5 Porque o Python procura os métodos da esquerda pra direita, então o form_valid() e o get_context_data() do mixin passam na frente. Se o CreateView viesse primeiro, o evento seria salvo sem olhar o formset. Já o self.object dentro do get_formset(), na criação, vale None, porque o evento ainda não foi salvo.
 
-3.6 Não, formset é pra vários registros. Na view eu criaria o EventModelForm com prefix="event" e um EventDetailsForm com prefix="details", pro nome dos campos não bater, e mandaria os dois pro template. Se os dois forem válidos, salvo o evento, faço details = details_form.save(commit=False), coloco details.event = evento e chamo details.save(), dentro de transaction.atomic().
+3.6 Não, formset é pra vários registros. A view teria os dois forms, cada um com seu prefix, e depois de salvar o evento eu usaria save(commit=False) no EventDetails pra ligar ele ao evento antes de salvar.
 
 4.1 Autenticação é saber quem é o usuário: login, logout, cadastro e o LoginRequiredMixin na criação. Autorização é o que ele pode fazer: o AuthorRequiredMixin no editar e excluir e o if do autor no detalhe.
 

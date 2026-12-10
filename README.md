@@ -20,7 +20,7 @@
 
 2.5 GET é só pra consultar. Se excluísse no GET, um link clicado sem querer, um robô ou uma imagem em outro site apontando pra URL apagaria o evento. O POST passa pelo token CSRF.
 
-3.1 São os campos ocultos (TOTAL_FORMS, INITIAL_FORMS, MIN_NUM_FORMS, MAX_NUM_FORMS) que dizem ao Django quantos formulários vieram. Tirando, o formset fica inválido, nada é salvo e aparece "(Campo oculto TOTAL_FORMS) Este campo é obrigatório." junto com o mesmo aviso do INITIAL_FORMS.
+3.1 São os campos ocultos (TOTAL_FORMS, INITIAL_FORMS, MIN_NUM_FORMS, MAX_NUM_FORMS) que dizem ao Django quantos formulários vieram. Tirei do template e salvei com um ingresso preenchido: nada é gravado, os campos de ingresso somem da tela e só aparece "Por favor, envie ao menos 1 formulário.". Sem o TOTAL_FORMS o Django conta zero formulários, e o erro do validate_min fica no lugar do aviso de ManagementForm.
 
 3.2 Na criação o formset nasce sem evento (self.object é None), então ele usa um Event vazio, sem id. Apontando pro evento que acabou de ser salvo, os ingressos recebem o event_id certo.
 

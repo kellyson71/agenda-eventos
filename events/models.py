@@ -1,3 +1,22 @@
+from django.core.validators import MaxValueValidator, MinLengthValidator, MinValueValidator
 from django.db import models
 
-# Create your models here.
+from .validators import validate_future_date
+
+
+class Event(models.Model):
+    title = models.CharField("título", max_length=100, validators=[MinLengthValidator(5)])
+    date = models.DateField("data", validators=[validate_future_date])
+    capacity = models.PositiveIntegerField(
+        "capacidade",
+        validators=[MinValueValidator(1), MaxValueValidator(500)],
+    )
+    is_online = models.BooleanField("online", default=False)
+    link = models.URLField("link", blank=True)
+
+    class Meta:
+        verbose_name = "evento"
+        verbose_name_plural = "eventos"
+
+    def __str__(self):
+        return self.title

@@ -1,7 +1,12 @@
-from django.core.validators import MaxValueValidator, MinLengthValidator, MinValueValidator
+from django.core.validators import (
+    FileExtensionValidator,
+    MaxValueValidator,
+    MinLengthValidator,
+    MinValueValidator,
+)
 from django.db import models
 
-from .validators import validate_future_date
+from .validators import validate_file_size, validate_future_date
 
 
 class Event(models.Model):
@@ -13,6 +18,12 @@ class Event(models.Model):
     )
     is_online = models.BooleanField("online", default=False)
     link = models.URLField("link", blank=True)
+    banner = models.ImageField(
+        "banner",
+        upload_to="banners/",
+        blank=True,
+        validators=[validate_file_size, FileExtensionValidator(["jpg", "jpeg", "png"])],
+    )
 
     class Meta:
         verbose_name = "evento"

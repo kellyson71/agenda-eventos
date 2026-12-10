@@ -6,7 +6,7 @@ from .models import Event
 class EventModelForm(forms.ModelForm):
     class Meta:
         model = Event
-        fields = ["title", "date", "capacity", "is_online", "link"]
+        fields = ["title", "date", "capacity", "is_online", "link", "banner"]
         widgets = {
             "date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
         }

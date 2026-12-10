@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Editar evento{% else %}Novo evento{% endif %}{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'events:index' %}">&larr; Voltar</a></p>
+<h1>{% if object %}Editar evento{% else %}Novo evento{% endif %}</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    {% for field in form %}
+    <div class="field">
+        {{ field.label_tag }}
+        {{ field }}
+        {{ field.errors }}
+    </div>
+    {% endfor %}
+
+    <button type="submit">Salvar</button>
+</form>
+{% endblock %}

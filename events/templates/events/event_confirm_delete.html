@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Excluir evento{% endblock %}
+
+{% block content %}
+<h1>Excluir evento</h1>
+<p>Excluir "{{ event.title }}"?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirmar</button>
+</form>
+
+<p><a href="{% url 'events:detail' event.pk %}">Cancelar</a></p>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }}{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'events:index' %}">&larr; Voltar</a></p>
+<h1>{{ event.title }}</h1>
+
+{% if event.banner %}
+    <img src="{{ event.banner.url }}" width="400" alt="{{ event.title }}">
+{% endif %}
+
+<p>Data: {{ event.date|date:"d/m/Y" }}</p>
+<p>Capacidade: {{ event.capacity }}</p>
+<p>Online: {{ event.is_online|yesno:"Sim,Não" }}</p>
+{% if event.link %}
+    <p>Link: <a href="{{ event.link }}">{{ event.link }}</a></p>
+{% endif %}
+
+<p>
+    <a href="{% url 'events:update' event.pk %}">Editar</a> |
+    <a href="{% url 'events:delete' event.pk %}">Excluir</a>
+</p>
+{% endblock %}

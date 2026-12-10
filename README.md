@@ -1,6 +1,6 @@
 # Respostas
 
-1.1 Porque o ModelForm monta os campos a partir do Model, já com os validators, e o Admin também usa um ModelForm por baixo. Se redeclarar o campo, label, max_length e widget deixam de vir do model, e um validator posto ali só vale naquele form, o Admin não pega.
+1.1 O ModelForm valida a instância do model, tanto no site quanto no Admin. Declarar os validators no model evita repetir a regra e preserva a configuração que o formulário herda do campo.
 
 1.2 O validator só recebe o valor e lança erro se estiver errado, e dá pra usar em qualquer model ou form. O clean_title() é do form e o que ele retorna vira o valor do campo. O passo 4 precisa mudar o título, e o retorno de um validator é ignorado.
 

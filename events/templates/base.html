@@ -7,6 +7,7 @@
         body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; }
         h1 { text-align: center; }
         a { color: #06c; }
+        header { text-align: right; }
         .field { margin-bottom: 16px; }
         .field > label { display: block; font-weight: bold; margin-bottom: 4px; }
         input[type=text], input[type=email], input[type=password], input[type=number], input[type=date], input[type=url] { width: 100%; padding: 6px; box-sizing: border-box; }
@@ -20,6 +21,19 @@
     </style>
 </head>
 <body>
+    <header>
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'users:logout' %}">
+                {% csrf_token %}
+                {{ user.username }}
+                <button type="submit">Sair</button>
+            </form>
+        {% else %}
+            <a href="{% url 'users:login' %}">Entrar</a> |
+            <a href="{% url 'users:signup' %}">Cadastre-se</a>
+        {% endif %}
+    </header>
+
     {% block content %}{% endblock %}
 </body>
 </html>

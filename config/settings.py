@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'events',
+    'users',
 ]
 
 MIDDLEWARE = [
@@ -119,6 +120,10 @@ STATIC_URL = 'static/'
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+LOGIN_URL = 'users:login'
+LOGIN_REDIRECT_URL = 'events:index'
+LOGOUT_REDIRECT_URL = 'events:index'
 
 
 # Email

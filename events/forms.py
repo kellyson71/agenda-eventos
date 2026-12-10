@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Event
+from .models import Event, Ticket
 
 
 class EventModelForm(forms.ModelForm):
@@ -19,3 +19,14 @@ class EventModelForm(forms.ModelForm):
         if cleaned_data.get("is_online") and not cleaned_data.get("link"):
             self.add_error("link", "Informe o link do evento online.")
         return cleaned_data
+
+
+TicketFormSet = forms.inlineformset_factory(
+    Event,
+    Ticket,
+    fields=["name", "price"],
+    extra=1,
+    min_num=1,
+    validate_min=True,
+    can_delete=True,
+)

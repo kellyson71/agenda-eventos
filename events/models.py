@@ -31,3 +31,26 @@ class Event(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class Ticket(models.Model):
+    event = models.ForeignKey(
+        Event,
+        on_delete=models.CASCADE,
+        related_name="tickets",
+        verbose_name="evento",
+    )
+    name = models.CharField("nome", max_length=50)
+    price = models.DecimalField(
+        "preço",
+        max_digits=8,
+        decimal_places=2,
+        validators=[MinValueValidator(0)],
+    )
+
+    class Meta:
+        verbose_name = "ingresso"
+        verbose_name_plural = "ingressos"
+
+    def __str__(self):
+        return self.name

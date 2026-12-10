@@ -17,6 +17,15 @@
     <p>Link: <a href="{{ event.link }}">{{ event.link }}</a></p>
 {% endif %}
 
+<h2>Ingressos</h2>
+<ul>
+    {% for ticket in event.tickets.all %}
+        <li>{{ ticket.name }} - R$ {{ ticket.price }}</li>
+    {% empty %}
+        <li>Nenhum ingresso.</li>
+    {% endfor %}
+</ul>
+
 <p>
     <a href="{% url 'events:update' event.pk %}">Editar</a> |
     <a href="{% url 'events:delete' event.pk %}">Excluir</a>

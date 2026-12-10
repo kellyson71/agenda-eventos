@@ -3,6 +3,7 @@ from django.utils import timezone
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
 from .forms import EventModelForm
+from .mixins import TicketFormSetMixin
 from .models import Event
 
 
@@ -18,7 +19,7 @@ class EventDetailView(DetailView):
     model = Event
 
 
-class EventCreateView(CreateView):
+class EventCreateView(TicketFormSetMixin, CreateView):
     model = Event
     form_class = EventModelForm
 
@@ -26,7 +27,7 @@ class EventCreateView(CreateView):
         return reverse("events:detail", kwargs={"pk": self.object.pk})
 
 
-class EventUpdateView(UpdateView):
+class EventUpdateView(TicketFormSetMixin, UpdateView):
     model = Event
     form_class = EventModelForm
     success_url = reverse_lazy("events:index")

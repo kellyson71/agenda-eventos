@@ -26,8 +26,10 @@
     {% endfor %}
 </ul>
 
+{% if user == event.author %}
 <p>
     <a href="{% url 'events:update' event.pk %}">Editar</a> |
     <a href="{% url 'events:delete' event.pk %}">Excluir</a>
 </p>
+{% endif %}
 {% endblock %}

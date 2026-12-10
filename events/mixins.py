@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.db import transaction
 from django.http import HttpResponseRedirect
 
@@ -24,3 +25,8 @@ class TicketFormSetMixin:
             formset.instance = self.object
             formset.save()
         return HttpResponseRedirect(self.get_success_url())
+
+
+class AuthorRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
+    def test_func(self):
+        return self.get_object().author == self.request.user

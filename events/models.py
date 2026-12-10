@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.validators import (
     FileExtensionValidator,
     MaxValueValidator,
@@ -23,6 +24,14 @@ class Event(models.Model):
         upload_to="banners/",
         blank=True,
         validators=[validate_file_size, FileExtensionValidator(["jpg", "jpeg", "png"])],
+    )
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        null=True,
+        editable=False,
+        related_name="events",
+        verbose_name="autor",
     )
 
     class Meta:
